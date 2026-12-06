@@ -17,10 +17,12 @@ Resultado: tabela no terminal e o arquivo resultados_avaliacao.csv.
 """
 
 import csv
+import os
 from rag import iniciar_buscador, K_TRECHOS
 
-ARQUIVO_PERGUNTAS = "perguntas_teste.csv"
-ARQUIVO_RESULTADOS = "resultados_avaliacao.csv"
+PASTA = os.path.dirname(os.path.abspath(__file__))
+ARQUIVO_PERGUNTAS = os.path.join(PASTA, "perguntas_teste.csv")
+ARQUIVO_RESULTADOS = os.path.join(PASTA, "resultados_avaliacao.csv")
 TOLERANCIA_PAGINAS = 1  # Aceita a página vizinha (a resposta pode começar no fim da página anterior)
 
 
