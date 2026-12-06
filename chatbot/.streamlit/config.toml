@@ -1,0 +1,15 @@
+# Configurações visuais do Streamlit
+
+[client]
+# Deixa no menu de 3 pontinhos só a escolha de cores. O menu fica escondido
+# pelo app.py; a troca de tema é feita pelos botões "Claro" e "Escuro" da página.
+toolbarMode = "minimal"
+
+# As cores são definidas separadamente para o tema claro e o escuro,
+# para que os botões Claro e Escuro funcionem.
+
+[theme.light]
+primaryColor = "#1351B4"
+
+[theme.dark]
+primaryColor = "#5992ED"
