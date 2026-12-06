@@ -20,7 +20,7 @@ from langchain_groq import ChatGroq  # Integra o Python à API da Groq para util
 from langchain_huggingface import HuggingFaceEmbeddings  # Gera embeddings com modelos do Hugging Face
 
 # Carrega as variáveis do arquivo .env (chave da Groq e configurações opcionais)
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
 
 # 1. CONFIGURAÇÕES GERAIS DO PROJETO
@@ -28,11 +28,16 @@ load_dotenv()
 # Pasta onde ficam os PDFs da base de conhecimento.
 # Para adicionar um documento novo, basta colocar o PDF nesta pasta:
 # na próxima execução o chatbot percebe a mudança e reindexa sozinho.
-PASTA_BASE = "base"
+# Pasta onde está este arquivo. Os caminhos abaixo partem dela, para o chatbot
+# funcionar mesmo quando é iniciado de outra pasta (por exemplo, no Streamlit Cloud
+# com o projeto dentro de uma subpasta do repositório).
+PASTA_PROJETO = os.path.dirname(os.path.abspath(__file__))
+
+PASTA_BASE = os.path.join(PASTA_PROJETO, "base")
 
 # Pasta onde o Chroma salva o banco vetorial no disco (persistência).
 # Assim os embeddings são gerados só uma vez, e não a cada execução.
-PASTA_BANCO = "banco_chroma"
+PASTA_BANCO = os.path.join(PASTA_PROJETO, "banco_chroma")
 NOME_COLECAO = "receita_mei"
 
 # Modelo de embeddings MULTILÍNGUE (o all-MiniLM-L6-v2 foi treinado
